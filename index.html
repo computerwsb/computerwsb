@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>王世斌 - 个人主页</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    /* 轮播图固定高度 + 等比裁切，图不变形 */
+    .carousel-img {
+      height: 460px;
+      object-fit: cover;
+    }
+    /* 图片上方压一层渐变，白字在上面才看得清 */
+    .carousel-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .65) 100%);
+    }
+    .carousel-caption {
+      z-index: 3;
+      bottom: 84px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .75);
+    }
+    .carousel-indicators {
+      bottom: 24px;
+      z-index: 3;
+    }
+    .avatar {
+      width: 168px;
+      height: 168px;
+      font-size: 3.5rem;
+    }
+    .section {
+      padding: 64px 0;
+    }
+    section {
+      scroll-margin-top: 70px;
+    }
+    @media (max-width: 575.98px) {
+      .carousel-img {
+        height: 260px;
+      }
+      .section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ============ 1. 导航栏：navbar + 下拉菜单 + 侧边抽屉 ============ -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">王世斌<span class="text-primary">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="切换导航">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#top">首页</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">关于我</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">专业技能</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#works" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">作品</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#works">页面作品</a></li>
+              <li><a class="dropdown-item" href="#album">课程相册</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#experience">学习经历</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#contact">联系我</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="offcanvas"
+                  data-bs-target="#sitePanel" aria-controls="sitePanel">更多</button>
+          <a class="btn btn-primary btn-sm px-3" href="login.html">登录</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 侧边抽屉：offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="sitePanel" aria-labelledby="sitePanelLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="sitePanelLabel">站点说明</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p class="small text-secondary">个人介绍页共 8 个区块，全部用 Bootstrap 5.3.0 的组件搭出来，页面本身不依赖网络。</p>
+      <div class="list-group list-group-flush small">
+        <a href="#about" class="list-group-item list-group-item-action">关于我</a>
+        <a href="#skills" class="list-group-item list-group-item-action">专业技能</a>
+        <a href="#works" class="list-group-item list-group-item-action">课程作品</a>
+        <a href="#album" class="list-group-item list-group-item-action">课程相册</a>
+        <a href="#experience" class="list-group-item list-group-item-action">学习经历</a>
+        <a href="#contact" class="list-group-item list-group-item-action">联系我</a>
+      </div>
+      <a href="login.html" class="btn btn-primary btn-sm mt-3">回到登录页</a>
+    </div>
+  </div>
+
+  <!-- ============ 2. 轮播：carousel + 换成本机照片 ============ -->
+  <div id="photoCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第 1 张"></button>
+      <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="1" aria-label="第 2 张"></button>
+      <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="2" aria-label="第 3 张"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="slide1.jpg" class="d-block w-100 carousel-img" alt="我的照片 1">
+        <div class="carousel-caption d-none d-md-block">
+          <h2 class="fw-bold">我的照片，我的页面</h2>
+          <p class="mb-0">把 slide1~3.jpg 换成自己的照片，就是一张完整的个人主页。</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="slide2.jpg" class="d-block w-100 carousel-img" alt="我的照片 2">
+        <div class="carousel-caption d-none d-md-block">
+          <h2 class="fw-bold">在书里找答案</h2>
+          <p class="mb-0">查文档、读教材、看别人怎么做，学习是重复劳动。</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="slide3.jpg" class="d-block w-100 carousel-img" alt="我的照片 3">
+        <div class="carousel-caption d-none d-md-block">
+          <h2 class="fw-bold">一起把需求做清楚</h2>
+          <p class="mb-0">先讨论清楚做什么，再决定怎么写。</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">上一张</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">下一张</span>
+    </button>
+  </div>
+
+  <!-- 轮播控制条：选本机照片替换、手动切换 -->
+  <div class="bg-dark py-2">
+    <div class="container d-flex flex-wrap align-items-center justify-content-center gap-2">
+      <span class="text-white-50 small">轮播可以显示自己的照片：</span>
+      <label class="btn btn-outline-light btn-sm mb-0" for="photoInput">选择本机照片</label>
+      <input class="visually-hidden" type="file" id="photoInput" accept="image/*" multiple>
+      <span id="photoTip" class="text-white-50 small">当前为 3 张示例图</span>
+      <div class="btn-group btn-group-sm ms-2" role="group" aria-label="轮播控制">
+        <button class="btn btn-outline-light" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">上一张</button>
+        <button class="btn btn-outline-light" type="button" data-bs-target="#photoCarousel" data-bs-slide="next">下一张</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 3. 关于我：栅格 + 徽章 + 工具提示 + 弹出框 ============ -->
+  <section id="about" class="section bg-white">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-4 text-center">
+          <div class="avatar bg-primary bg-gradient rounded-circle d-inline-flex align-items-center justify-content-center shadow">
+            <span class="text-white fw-bold">王</span>
+          </div>
+        </div>
+        <div class="col-12 col-lg-8">
+          <h2 class="h3 fw-bold mb-3">你好，我是王世斌</h2>
+          <p class="lead text-secondary mb-3">
+            网页设计专业在读，正在系统学习前端三件套和 Bootstrap 框架。
+            喜欢把页面做得干净、能自适应，也喜欢琢磨别人的交互是怎么实现的。
+          </p>
+          <div class="mb-3">
+            <span class="badge text-bg-primary me-1 mb-1" data-bs-toggle="tooltip" data-bs-title="页面结构、语义标签">HTML5</span>
+            <span class="badge text-bg-primary me-1 mb-1" data-bs-toggle="tooltip" data-bs-title="布局、动画、媒体查询">CSS3</span>
+            <span class="badge text-bg-success me-1 mb-1" data-bs-toggle="tooltip" data-bs-title="栅格与组件库，本页主要用它">Bootstrap 5</span>
+            <span class="badge text-bg-warning text-dark me-1 mb-1" data-bs-toggle="tooltip" data-bs-title="DOM 操作与事件">JavaScript</span>
+            <span class="badge text-bg-secondary me-1 mb-1" data-bs-toggle="tooltip" data-bs-title="版本管理与提交">Git</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary mb-3" data-bs-toggle="popover"
+                  data-bs-title="联系方式" data-bs-content="邮箱 wangshibin@example.com，工作日晚上回复较快。"
+                  data-bs-trigger="focus">怎么找到我</button>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0"><span class="text-muted">学校：</span>开放大学</li>
+                <li class="list-group-item px-0"><span class="text-muted">专业：</span>网页设计</li>
+              </ul>
+            </div>
+            <div class="col-sm-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0"><span class="text-muted">邮箱：</span>wangshibin@example.com</li>
+                <li class="list-group-item px-0"><span class="text-muted">所在地：</span>山西 太原</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 专业技能：进度条 + 表格 + 提示框 ============ -->
+  <section id="skills" class="section bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">专业技能</h2>
+        <p class="text-secondary mb-0">按自己目前能独立完成的程度打分</p>
+      </div>
+      <div class="row g-5 align-items-start">
+
+        <div class="col-12 col-lg-6">
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">HTML 结构搭建</span><span class="text-muted">90%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="HTML" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+              <div class="progress-bar bg-primary" style="width: 90%;"></div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">CSS 布局与美化</span><span class="text-muted">85%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="CSS" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+              <div class="progress-bar bg-success" style="width: 85%;"></div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">Bootstrap 组件与栅格</span><span class="text-muted">80%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Bootstrap" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+              <div class="progress-bar bg-info" style="width: 80%;"></div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">JavaScript 交互</span><span class="text-muted">70%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="JavaScript" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+              <div class="progress-bar bg-warning" style="width: 70%;"></div>
+            </div>
+          </div>
+          <div class="mb-0">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">响应式调试</span><span class="text-muted">75%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="响应式" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+              <div class="progress-bar bg-danger" style="width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-3">
+              <thead class="table-dark">
+                <tr>
+                  <th scope="col">课程</th>
+                  <th scope="col">学分</th>
+                  <th scope="col">成绩</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>网页设计基础</td><td>3</td><td><span class="badge text-bg-success">优秀</span></td></tr>
+                <tr><td>CSS 样式与布局</td><td>2</td><td><span class="badge text-bg-success">优秀</span></td></tr>
+                <tr><td>JavaScript 程序设计</td><td>3</td><td><span class="badge text-bg-primary">良好</span></td></tr>
+                <tr><td>前端框架应用</td><td>2</td><td><span class="badge text-bg-primary">良好</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-primary mb-0" role="alert">
+            本学期把 Bootstrap 的栅格系统和组件库过了一遍，下一步想补上响应式图片与无障碍标注。
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 作品：面包屑 + 选项卡 + 卡片 ============ -->
+  <section id="works" class="section bg-white">
+    <div class="container">
+      <nav aria-label="面包屑导航">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item"><a href="#top" class="text-decoration-none">首页</a></li>
+          <li class="breadcrumb-item"><a href="#works" class="text-decoration-none">作品</a></li>
+          <li class="breadcrumb-item active" aria-current="page">页面作品</li>
+        </ol>
+      </nav>
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">课程作品</h2>
+        <p class="text-secondary mb-0">实训里做过的页面和拿到的证书</p>
+      </div>
+
+      <ul class="nav nav-tabs justify-content-center mb-4" id="workTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="page-tab" data-bs-toggle="tab" data-bs-target="#pageWorks"
+                  type="button" role="tab" aria-controls="pageWorks" aria-selected="true">页面作品</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="cert-tab" data-bs-toggle="tab" data-bs-target="#certWorks"
+                  type="button" role="tab" aria-controls="certWorks" aria-selected="false">课程证书</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="team-tab" data-bs-toggle="tab" data-bs-target="#teamWorks"
+                  type="button" role="tab" aria-controls="teamWorks" aria-selected="false">小组项目</button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="workTabContent">
+
+        <div class="tab-pane fade show active" id="pageWorks" role="tabpanel" aria-labelledby="page-tab">
+          <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm border-0">
+                <div class="ratio ratio-16x9 bg-primary bg-gradient d-flex align-items-center justify-content-center">
+                  <span class="text-white fw-bold fs-3">01</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="h5 card-title">登录页面</h3>
+                  <p class="card-text text-secondary small">
+                    浮动标签输入框、表单项校验、加载中的按钮和右下角的错误轻提示，账号正确后跳到个人介绍页。
+                  </p>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                  <span class="badge text-bg-light border me-1">表单</span>
+                  <span class="badge text-bg-light border">校验</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm border-0">
+                <div class="ratio ratio-16x9 bg-success bg-gradient d-flex align-items-center justify-content-center">
+                  <span class="text-white fw-bold fs-3">02</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="h5 card-title">个人介绍页</h3>
+                  <p class="card-text text-secondary small">
+                    栅格把八个区块排开，导航栏带下拉菜单和侧边抽屉，表格套 table-responsive 后不会撑破手机屏。
+                  </p>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                  <span class="badge text-bg-light border me-1">栅格</span>
+                  <span class="badge text-bg-light border">导航</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm border-0">
+                <div class="ratio ratio-16x9 bg-warning bg-gradient d-flex align-items-center justify-content-center">
+                  <span class="text-dark fw-bold fs-3">03</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="h5 card-title">图片轮播页</h3>
+                  <p class="card-text text-secondary small">
+                    carousel 插件自动轮播，带指示器和左右控制按钮；下方能选本机照片直接替换成自己的照片。
+                  </p>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                  <span class="badge text-bg-light border me-1">轮播</span>
+                  <span class="badge text-bg-light border">FileReader</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="certWorks" role="tabpanel" aria-labelledby="cert-tab">
+          <div class="row g-4">
+            <div class="col-12 col-md-6">
+              <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                  <h3 class="h6 text-secondary mb-2">网页设计基础</h3>
+                  <p class="mb-1 fw-semibold">课程结业证书</p>
+                  <p class="small text-secondary mb-0">2026 年第一学期，成绩优秀。</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                  <h3 class="h6 text-secondary mb-2">前端框架应用</h3>
+                  <p class="mb-1 fw-semibold">Bootstrap 实训合格证明</p>
+                  <p class="small text-secondary mb-0">2026 年第二学期，成绩良好。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="teamWorks" role="tabpanel" aria-labelledby="team-tab">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h3 class="h6 mb-2">小组作业：校园活动报名页</h3>
+              <p class="small text-secondary mb-3">三个人分工，我负责导航栏、轮播和表单校验部分，用 Bootstrap 的栅格统一了三个页面的间距。</p>
+              <ul class="list-group list-group-flush small">
+                <li class="list-group-item px-0">页面结构：导航栏 + 轮播 + 报名表单 + 页脚</li>
+                <li class="list-group-item px-0">统一约定：断点只用 sm、md、lg 三档，卡片间距统一为 g-4</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse"
+                data-bs-target="#moreWorks" aria-expanded="false" aria-controls="moreWorks">
+          查看更多说明
+        </button>
+      </div>
+      <div class="collapse mt-3" id="moreWorks">
+        <div class="card card-body bg-light border-0">
+          三个页面都用同一份本地 Bootstrap 5.3.0 文件：bootstrap.min.css 和 bootstrap.bundle.min.js
+          与 HTML 文件放在同一个文件夹，页面里只写文件名引入，双击 HTML 文件即可离线打开。
+          页面的断点统一取 Bootstrap 默认的 sm 576px、md 768px、lg 992px。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. 相册：缩略图 + 模态框 ============ -->
+  <section id="album" class="section bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">课程相册</h2>
+        <p class="text-secondary mb-0">点缩略图放大看</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-12 col-sm-4">
+          <button type="button" class="btn p-0 border-0 w-100" data-bs-toggle="modal" data-bs-target="#albumModal"
+                  data-img="slide1.jpg" data-title="写代码的桌面">
+            <img src="slide1.jpg" class="img-fluid rounded shadow-sm" alt="缩略图 1">
+          </button>
+        </div>
+        <div class="col-12 col-sm-4">
+          <button type="button" class="btn p-0 border-0 w-100" data-bs-toggle="modal" data-bs-target="#albumModal"
+                  data-img="slide2.jpg" data-title="图书馆的下午">
+            <img src="slide2.jpg" class="img-fluid rounded shadow-sm" alt="缩略图 2">
+          </button>
+        </div>
+        <div class="col-12 col-sm-4">
+          <button type="button" class="btn p-0 border-0 w-100" data-bs-toggle="modal" data-bs-target="#albumModal"
+                  data-img="slide3.jpg" data-title="小组讨论">
+            <img src="slide3.jpg" class="img-fluid rounded shadow-sm" alt="缩略图 3">
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. 学习经历：折叠面板（accordion）============ -->
+  <section id="experience" class="section bg-white">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+          <div class="text-center mb-4">
+            <h2 class="fw-bold">学习经历</h2>
+            <p class="text-secondary mb-0">按时间顺序，点标题展开</p>
+          </div>
+          <div class="accordion" id="expAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#exp1" aria-expanded="true" aria-controls="exp1">
+                  2026 年 9 月 — 开始学网页设计
+                </button>
+              </h3>
+              <div id="exp1" class="accordion-collapse collapse show" data-bs-parent="#expAccordion">
+                <div class="accordion-body small">
+                  从 HTML 标签和 CSS 选择器学起，做了第一个个人简历页面，第一次知道盒模型和浮动会互相影响。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#exp2" aria-expanded="false" aria-controls="exp2">
+                  2026 年 10 月 — 用 CSS 美化页面
+                </button>
+              </h3>
+              <div id="exp2" class="accordion-collapse collapse" data-bs-parent="#expAccordion">
+                <div class="accordion-body small">
+                  学会用边框、阴影、间距和颜色整理版式，也第一次给简历加了表格样式，页面开始有层次。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#exp3" aria-expanded="false" aria-controls="exp3">
+                  2026 年 11 月至今 — 使用 Bootstrap 做响应式页面
+                </button>
+              </h3>
+              <div id="exp3" class="accordion-collapse collapse" data-bs-parent="#expAccordion">
+                <div class="accordion-body small">
+                  掌握了栅格、导航栏、轮播和表单校验，在 1440 px、768 px、390 px 三个宽度下都能正常显示的页面才算做完。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. 联系我：浮动标签表单 + 按钮组 + 轻提示 ============ -->
+  <section id="contact" class="section bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="h4 fw-bold mb-1">联系我</h2>
+              <p class="text-secondary small mb-4">有课程作业上的问题，欢迎留言。</p>
+
+              <div class="btn-group mb-3" role="group" aria-label="联系渠道">
+                <input type="radio" class="btn-check" name="channel" id="chMail" autocomplete="off" checked>
+                <label class="btn btn-outline-primary btn-sm" for="chMail">邮箱</label>
+
+                <input type="radio" class="btn-check" name="channel" id="chWechat" autocomplete="off">
+                <label class="btn btn-outline-primary btn-sm" for="chWechat">微信</label>
+
+                <input type="radio" class="btn-check" name="channel" id="chQq" autocomplete="off">
+                <label class="btn btn-outline-primary btn-sm" for="chQq">QQ</label>
+              </div>
+
+              <form id="contactForm" class="row g-3 needs-validation" novalidate>
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="cname" placeholder="称呼" required>
+                    <label for="cname">怎么称呼你</label>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="cmail" placeholder="邮箱" required>
+                    <label for="cmail">你的邮箱</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea class="form-control" id="cmsg" placeholder="留言内容" style="height: 120px;" required></textarea>
+                    <label for="cmsg">想说的话</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">提交留言</button>
+                  <span class="text-secondary small ms-2">演示页面，数据不会真正发送。</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. 页脚 + 返回顶部 ============ -->
+  <footer class="bg-dark text-white-50 py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span class="small">© 2026 王世斌 · 网页设计课程实训作品</span>
+      <a href="#top" class="btn btn-outline-light btn-sm" data-bs-toggle="tooltip" data-bs-title="回到页面顶部">回到顶部</a>
+    </div>
+  </footer>
+
+  <!-- 相册放大：模态框 -->
+  <div class="modal fade" id="albumModal" tabindex="-1" aria-labelledby="albumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="albumModalLabel">课程照片</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body p-0">
+          <img id="albumImg" src="slide1.jpg" class="img-fluid w-100" alt="放大的照片">
+        </div>
+        <div class="modal-footer">
+          <small class="text-secondary me-auto">换成自己的照片只需替换 slide1~3.jpg。</small>
+          <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 留言成功：轻提示 -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="okToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive">
+      <div class="d-flex">
+        <div class="toast-body">留言已记录（演示页面，数据不会真正发送）。</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="关闭"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="bootstrap.bundle.min.js"></script>
+  <script>
+    // 1. 工具提示与弹出框：先初始化，否则鼠标移上去不会显示
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+      new bootstrap.Tooltip(el);
+    });
+    document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) {
+      new bootstrap.Popover(el);
+    });
+
+    // 2. 轮播换照片：把选中的本机图片读成临时地址，依次放进三张轮播图
+    const photoInput = document.getElementById('photoInput');
+    const photoTip = document.getElementById('photoTip');
+    const carouselImgs = document.querySelectorAll('#photoCarousel .carousel-item img');
+
+    photoInput.addEventListener('change', function () {
+      const files = Array.from(this.files).slice(0, carouselImgs.length);
+      if (files.length === 0) {
+        return;
+      }
+      files.forEach(function (file, index) {
+        carouselImgs[index].src = URL.createObjectURL(file);
+        carouselImgs[index].alt = '我的照片 ' + (index + 1);
+      });
+      photoTip.textContent = '已换成自己的 ' + files.length + ' 张照片';
+      // 换完回到第一张
+      bootstrap.Carousel.getOrCreateInstance(document.getElementById('photoCarousel')).to(0);
+    });
+
+    // 3. 相册：点缩略图时把对应图片和标题放进模态框
+    const albumModal = document.getElementById('albumModal');
+    albumModal.addEventListener('show.bs.modal', function (event) {
+      const trigger = event.relatedTarget;
+      document.getElementById('albumImg').src = trigger.getAttribute('data-img');
+      document.getElementById('albumModalLabel').textContent = trigger.getAttribute('data-title');
+    });
+
+    // 4. 留言表单：校验通过后弹一条轻提示
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!contactForm.checkValidity()) {
+        contactForm.classList.add('was-validated');
+        return;
+      }
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('okToast')).show();
+      contactForm.reset();
+      contactForm.classList.remove('was-validated');
+    });
+  </script>
+</body>
+</html>
